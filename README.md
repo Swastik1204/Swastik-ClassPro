@@ -65,7 +65,7 @@ NEXT_PUBLIC_VALIDATION_KEY="${VALIDATION_KEY}"
 
 # Backend Specific
 ENCRYPTION_KEY="your_encryption_key"
-URL="http://localhost:3000,http://localhost:0243"
+URL="http://localhost:3000"
 ```
 
 
@@ -89,7 +89,7 @@ URL="http://localhost:3000,http://localhost:0243"
 #### Run both services:
 
 ```bash
-# Frontend (http://localhost:0243)
+# Frontend (http://localhost:3000)
 bun run dev:frontend
 
 # Backend (http://localhost:8080)
@@ -146,7 +146,7 @@ docker compose up -d
 ```
 
 Services:
-- Frontend: `http://<host>:243`
+- Frontend: `http://<host>:3000`
 - Backend: `http://<host>:8080`
 
 

@@ -41,7 +41,7 @@ RUN bun run build
 FROM base as final
 
 ENV NODE_ENV=production
-ENV PORT=243
+ENV PORT=3000
 
 USER node
 
@@ -53,6 +53,6 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY --from=build /app/.next ./.next
 COPY --from=build /app/public ./public
 
-EXPOSE 243
+EXPOSE 3000
 
-CMD ["bun", "start", "--port", "243"]
+CMD ["bun", "start", "--port", "3000"]

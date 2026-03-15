@@ -84,7 +84,7 @@ shell-backend:
 
 start: build up
 	@echo "ClassPro is starting..."
-	@echo "Frontend: http://localhost:243"
+	@echo "Frontend: http://localhost:3000"
 	@echo "Backend:  http://localhost:8080"
 	@echo ""
 	@echo "Use 'make logs' to view logs"

@@ -4,7 +4,7 @@
   "private": true,
   "packageManager": "bun@1.1.38",
   "scripts": {
-    "dev": "next dev --port 0243",
+    "dev": "next dev --port 3000",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"

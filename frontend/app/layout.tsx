@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 	metadataBase: new URL(
 		process.env.NODE_ENV === "production"
 			? PRODUCTION_URL
-			: "http://localhost:0243",
+			: "http://localhost:3000",
 	),
 	applicationName: APP_NAME,
 	title: {
