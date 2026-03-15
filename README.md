@@ -35,6 +35,7 @@ View, predict, and strategize your success.
    ```bash
    git clone --recurse-submodules https://github.com/rahuletto/classpro
    cd classpro
+   git submodule update --init --recursive
    ```
 
 2. **Install dependencies:**
@@ -119,6 +120,34 @@ bun run docker:up
 # Stop services
 bun run docker:down
 ```
+
+### Hosting
+
+#### Option 1: Frontend (Vercel / Netlify)
+
+The frontend is a Next.js app (`frontend/`) and can be deployed directly to Vercel or Netlify.
+
+1. Add the required environment variables from `.env.example` in your hosting dashboard.
+2. Set the project root to `frontend`.
+3. Use the existing build command:
+
+```bash
+bun run build
+```
+
+#### Option 2: Full stack (Docker host / VPS / Render / Railway)
+
+To host frontend + backend together, deploy using `docker-compose.yml`:
+
+```bash
+cp .env.example .env
+docker compose build
+docker compose up -d
+```
+
+Services:
+- Frontend: `http://<host>:243`
+- Backend: `http://<host>:8080`
 
 
 > [!WARNING]
