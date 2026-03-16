@@ -1,6 +1,5 @@
 import type { NextConfig } from "next";
 import withSerwistInit from "@serwist/next";
-import path from "path";
 
 const withSerwist = withSerwistInit({
 	swSrc: "app/sw.ts",
@@ -26,12 +25,6 @@ const nextConfig: NextConfig = {
 	images: {
 		formats: ['image/webp', 'image/avif'],
 		minimumCacheTTL: 7200,
-	},
-	output: 'standalone',
-	webpack(config) {
-
-		
-		return config;
 	},
 	experimental: {
 		reactCompiler: true,

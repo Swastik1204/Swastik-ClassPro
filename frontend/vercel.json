@@ -20,6 +20,22 @@
 		  {
 			"key": "Cache-Control",
 			"value": "public, max-age=3600, stale-while-revalidate=86400"
+		  },
+		  {
+			"key": "X-Content-Type-Options",
+			"value": "nosniff"
+		  },
+		  {
+			"key": "X-Frame-Options",
+			"value": "SAMEORIGIN"
+		  },
+		  {
+			"key": "Referrer-Policy",
+			"value": "strict-origin-when-cross-origin"
+		  },
+		  {
+			"key": "Permissions-Policy",
+			"value": "camera=(), microphone=(), geolocation=()"
 		  }
 		]
 	  },
@@ -31,17 +47,30 @@
 			"value": "public, max-age=300, stale-while-revalidate=600"
 		  }
 		]
+	  },
+	  {
+		"source": "/sw.js",
+		"headers": [
+		  {
+			"key": "Cache-Control",
+			"value": "public, max-age=0, must-revalidate"
+		  },
+		  {
+			"key": "Service-Worker-Allowed",
+			"value": "/"
+		  }
+		]
 	  }
 	],
 	"redirects": [
 	  {
 		"source": "/courses",
-		"destination": "https://class-pro.vercel.app/academia/courses",
+		"destination": "/academia/courses",
 		"permanent": true
 	  },
 	  {
 		"source": "/calendar",
-		"destination": "https://class-pro.vercel.app/academia/calendar",
+		"destination": "/academia/calendar",
 		"permanent": true
 	  },
 	  {
@@ -71,7 +100,7 @@
 	  },
 	  {
 		"source": "/github",
-		"destination": "https://github.com/rahuletto/classpro",
+		"destination": "https://github.com/Swastik1204/Swastik-ClassPro",
 		"permanent": true
 	  },
 	  {

@@ -1,0 +1,118 @@
+{
+	"$schema": "https://openapi.vercel.sh/vercel.json",
+	"buildCommand": "cd frontend && bun install --frozen-lockfile && bun run build",
+	"outputDirectory": "frontend/.next",
+	"installCommand": "echo 'dependencies installed during build step'",
+	"regions": ["bom1"],
+	"cleanUrls": true,
+	"framework": "nextjs",
+	"functions": {
+		"frontend/app/api/*/route.{js,ts}": {
+			"maxDuration": 10
+		},
+		"frontend/app/**/route.{js,ts}": {
+			"maxDuration": 10
+		}
+	},
+	"headers": [
+		{
+			"source": "/(.*)",
+			"headers": [
+				{
+					"key": "Cache-Control",
+					"value": "public, max-age=3600, stale-while-revalidate=86400"
+				},
+				{
+					"key": "X-Content-Type-Options",
+					"value": "nosniff"
+				},
+				{
+					"key": "X-Frame-Options",
+					"value": "SAMEORIGIN"
+				},
+				{
+					"key": "Referrer-Policy",
+					"value": "strict-origin-when-cross-origin"
+				},
+				{
+					"key": "Permissions-Policy",
+					"value": "camera=(), microphone=(), geolocation=()"
+				}
+			]
+		},
+		{
+			"source": "/api/(.*)",
+			"headers": [
+				{
+					"key": "Cache-Control",
+					"value": "public, max-age=300, stale-while-revalidate=600"
+				}
+			]
+		},
+		{
+			"source": "/sw.js",
+			"headers": [
+				{
+					"key": "Cache-Control",
+					"value": "public, max-age=0, must-revalidate"
+				},
+				{
+					"key": "Service-Worker-Allowed",
+					"value": "/"
+				}
+			]
+		}
+	],
+	"redirects": [
+		{
+			"source": "/courses",
+			"destination": "/academia/courses",
+			"permanent": true
+		},
+		{
+			"source": "/calendar",
+			"destination": "/academia/calendar",
+			"permanent": true
+		},
+		{
+			"source": "/elab",
+			"destination": "https://better-lab.vercel.app",
+			"permanent": true
+		},
+		{
+			"source": "/papers",
+			"destination": "https://docu-pro.vercel.app",
+			"permanent": true
+		},
+		{
+			"source": "/map",
+			"destination": "https://d23qowwaqkh3fj.cloudfront.net/wp-content/uploads/2022/06/srmist-ktr-campus-layout.jpg",
+			"permanent": true
+		},
+		{
+			"source": "/ssr",
+			"destination": "https://academia.srmist.edu.in/#Form:Student_Service_Requests_SSR",
+			"permanent": true
+		},
+		{
+			"source": "/leave",
+			"destination": "http://10.1.105.62/srmleaveapp",
+			"permanent": true
+		},
+		{
+			"source": "/github",
+			"destination": "https://github.com/Swastik1204/Swastik-ClassPro",
+			"permanent": true
+		},
+		{
+			"source": "/instagram",
+			"destination": "https://www.instagram.com/srm_academiapro/",
+			"permanent": true
+		},
+		{
+			"source": "/whatsapp",
+			"destination": "https://chat.whatsapp.com/FLvHgGU87OLEOeQIqJEhto",
+			"permanent": true
+		}
+	]
+}
